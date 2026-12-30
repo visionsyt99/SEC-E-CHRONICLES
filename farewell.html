@@ -507,5 +507,109 @@ function escHtml(str) {
 }
 </script>
 <script src="studio.js"></script>
+<style>
+/* Mobile letter editor: Write / Customize / Preview. Desktop is unchanged. */
+.me{display:none}
+@media(max-width:800px){
+#submit-section{padding:1.1rem .9rem calc(5.5rem + env(safe-area-inset-bottom,0px));scroll-margin-top:72px}
+#submit-section .st-grid{display:block}
+.st-col{display:flex;flex-direction:column}
+.st-col>*{display:none}
+#submit-section .st-view{display:none;position:static}
+.me-sub{display:block;color:var(--text2);font-size:.9rem;margin:-1.2rem 0 1rem}
+#submit-section h3{margin-bottom:1.5rem}
+[data-tab=write] :is(.me-card,.f-name,.f-roll,.f-msg,.me-mood,#st-presets,#submit-btn,#form-status){display:flex}
+[data-tab=write] #submit-btn,[data-tab=write] #form-status{display:block;order:9}
+.me-card{order:1;justify-content:space-between;align-items:center;min-height:60px;margin-bottom:1rem;padding:.6rem .9rem;border:1px solid var(--border);border-radius:12px;background:var(--surface2,var(--bg2));color:var(--text);font:600 .95rem 'Space Grotesk',sans-serif;text-align:left;cursor:pointer}
+.me-card b{color:var(--accent)}
+.f-name{order:2}.f-roll{order:3}.f-msg{order:4}
+.fw-field input,.fw-field textarea{font-size:16px}
+.me-mood{order:5;font-weight:600;margin-bottom:.4rem}
+#submit-section[data-tab] #st-presets{order:6;display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:1rem}
+[data-tab] #st-presets .st-chip{margin:0;min-height:44px;padding:0 .3rem;font-weight:600;background:var(--paper);color:var(--pink);border:2px solid transparent}
+[data-tab=write] #st-presets .st-chip{background:transparent;color:var(--text);border-color:var(--border)}
+#submit-section[data-tab] #st-presets .st-chip[aria-pressed=true]{border-color:var(--accent);box-shadow:0 0 0 2px var(--accent)}
+#submit-section[data-tab=custom] .st-view{display:block;position:sticky;top:68px;z-index:5;background:var(--surface);padding:.4rem 0 .6rem}
+[data-tab=custom] .st-view :is(#st-save,p){display:none}
+[data-tab=custom] #st-cv{display:block;width:auto;height:34dvh;max-height:none;max-width:100%;margin:auto}
+[data-tab=custom] :is(.me-paper,#st-presets,.me-font,.me-ink,.me-extras,.me-done){display:block}
+#submit-section[data-tab=custom] #st-presets{order:2}
+#submit-section[data-tab=preview] #st-presets{display:none}
+[data-tab=custom] .me-ink{order:4}
+.me-paper{order:1;font-weight:600;margin:.6rem 0 .4rem}
+.me-font{order:3;font-weight:600}
+.me-font select{display:block;width:100%;min-height:46px;margin:.4rem 0 .9rem;padding:0 .7rem;font-size:16px;border-radius:8px;border:1px solid var(--border);background:var(--bg);color:var(--text)}
+.me-ink{font-weight:600}
+.me-ink div{display:flex;gap:12px;margin:.4rem 0 .9rem}
+.me-ink button{width:44px;height:44px;border-radius:50%;border:2px solid var(--border);cursor:pointer}
+.me-ink button[aria-pressed=true]{border-color:var(--accent);box-shadow:0 0 0 3px var(--accent)}
+.me-extras{order:5;font-weight:600}
+.me-extras div{display:grid;grid-template-columns:repeat(2,1fr);gap:8px;margin:.4rem 0 .9rem}
+.me-extras button{min-height:46px;border-radius:8px;border:1px solid var(--border);background:var(--bg);color:var(--text);font:inherit;font-weight:500;cursor:pointer}
+.me-extras button[aria-expanded=true]{border-color:var(--accent);color:var(--accent)}
+#submit-section [data-x]{order:6;display:none}
+#submit-section[data-tab=custom] [data-x].on{display:block}
+.me-done{order:8;width:100%}
+#submit-section[data-tab=preview] .st-view{display:block}
+[data-tab=preview] :is(#submit-btn,#form-status){display:block}
+.me-tabs{display:grid;grid-template-columns:repeat(3,1fr);gap:4px;position:fixed;z-index:900;left:10px;right:10px;bottom:calc(10px + env(safe-area-inset-bottom,0px));padding:4px;border-radius:14px;border:1px solid var(--border);background:var(--bg)}
+.me-tabs button{min-height:46px;border:0;border-radius:10px;background:transparent;color:var(--text2);font:600 .9rem 'Space Grotesk',sans-serif;cursor:pointer}
+.me-tabs button[aria-pressed=true]{background:var(--accent);color:var(--on-accent,#fff)}
+}
+</style>
+<script>
+(()=>{
+const $=id=>document.getElementById(id),sec=$('submit-section'),col=document.querySelector('.st-grid>div:not(.st-view)');
+col.classList.add('st-col');
+const make=(tag,cls,html,parent=col)=>{const e=document.createElement(tag);e.className=cls;e.innerHTML=html;if(tag==='button')e.type='button';parent.append(e);return e};
+['name','roll'].forEach(n=>$('inp-'+n).parentNode.classList.add('f-'+n));$('inp-message').parentNode.classList.add('f-msg');
+const title=sec.querySelector('h3'),sub=document.createElement('p');sub.className='me me-sub';title.after(sub);
+const card=make('button','me me-card','<span>Letter preview<br><small>Tap to see your letter</small></span><b>View ›</b>');
+make('div','me me-mood','Quick mood');make('div','me me-paper','Paper style');
+
+// paper swatches use each mood's own colours
+const colours={Vintage:['#f1e2bd','#3b2412'],Midnight:['#121633','#f3ecdd'],Blush:['#fbe5e8','#5a2233'],Sage:['#e5ecdf','#243b2a'],Typewriter:['#f4f1ea','#1b1b1b'],Ocean:['#dff0f6','#123a55']};
+const moods=[...$('st-presets').children];
+moods.forEach(b=>{const c=colours[b.textContent];if(c){b.style.setProperty('--paper',c[0]);b.style.setProperty('--pink',c[1])}});
+
+// find the studio's own controls, so the shortcuts stay in step with them
+const group=name=>[...$('st-controls').children].find(d=>d.querySelector('summary').textContent===name);
+const control=(g,label)=>[...group(g).querySelectorAll('label')].find(l=>l.firstChild.textContent===label).querySelector('input,select');
+const font=control('Writing','Letter font'),ink=control('Writing','Ink');
+const set=(el,v)=>{el.value=v;el.dispatchEvent(new Event('input'))};
+const f=make('label','me me-font','Writing font'),pick=font.cloneNode(true);f.append(pick);pick.onchange=()=>set(font,pick.value);
+const inks=make('div','me me-ink','Ink colour<div></div>').lastChild;
+[['#3b2412','Brown'],['#8e1f2c','Red'],['#1f4e79','Blue'],['#2f6b45','Green'],['#f3ecdd','Cream']].forEach(([c,n])=>{const b=make('button','','',inks);b.style.background=c;b.dataset.c=c;b.setAttribute('aria-label',n+' ink');b.onclick=()=>{set(ink,c);refresh()}});
+
+// extras open one group of options at a time
+const extras=make('div','me me-extras','Extras<div></div>').lastChild;
+const [stickers,photo]=col.querySelectorAll(':scope>details');
+const envelope=make('div','','');envelope.append(col.querySelector(':scope>.theme-label'),$('theme-grid'));
+// on desktop the envelope picker stays visible; on mobile it sits under "More options"
+envelope.className='me-envelope';$('submit-btn').before(envelope);
+const groups={Photo:[group('Photo'),photo],'Wax seal':[group('Wax seal')],Stickers:[stickers],'More options':[group('Paper'),group('Writing'),envelope]};
+$('st-controls').style.display='contents';
+for(const [n,els] of Object.entries(groups)){els.forEach(e=>e.dataset.x=n);
+ const b=make('button','',n+' ›',extras);b.setAttribute('aria-expanded','false');
+ b.onclick=()=>{const open=b.getAttribute('aria-expanded')!=='true';
+  [...extras.children].forEach(o=>o.setAttribute('aria-expanded',o===b&&open));
+  col.querySelectorAll('[data-x]').forEach(e=>{const on=open&&e.dataset.x===n;e.classList.toggle('on',on);if(e.tagName==='DETAILS')e.open=on});
+ };}
+const done=make('button','me fw-submit-btn me-done','Done');
+const tabs=make('nav','me me-tabs','',sec);
+const names={write:['Your time capsule','Write a letter to your future self.','Write'],custom:['Customize letter','Changes appear in the preview.','Customize'],preview:['Your letter','Drag stickers, photo and seal to move them.','Preview']};
+function refresh(){pick.value=font.value;[...inks.children].forEach(b=>b.setAttribute('aria-pressed',b.dataset.c===ink.value))}
+const mobile=matchMedia('(max-width:800px)');
+function show(t,scroll){sec.dataset.tab=t;refresh();
+ title.textContent=mobile.matches?names[t][0]:'✍️ Your letter to the future';sub.textContent=names[t][1];
+ [...tabs.children].forEach(b=>b.setAttribute('aria-pressed',b.dataset.t===t));
+ if(scroll)sec.scrollIntoView();}
+for(const t in names){const b=make('button','',names[t][2],tabs);b.dataset.t=t;b.onclick=()=>show(t,true)}
+card.onclick=()=>show('preview',true);done.onclick=()=>show('write',true);
+$('st-presets').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;moods.forEach(m=>m.setAttribute('aria-pressed',m===b));refresh()});
+mobile.addEventListener('change',()=>show(sec.dataset.tab));
+show('write');
+})();
+</script>
 </body>
 </html>
