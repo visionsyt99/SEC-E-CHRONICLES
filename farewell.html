@@ -7,39 +7,6 @@
 <link rel="stylesheet" href="style.css"/>
 <script src="https://accounts.google.com/gsi/client" async defer></script>
 <style>
-
-  /* ── Page hero ── */
-  .farewell-hero {
-    background: var(--surface);
-    border-bottom: 1px solid var(--border);
-    padding: 3.5rem 2.5rem 3rem;
-    position: relative;
-    overflow: hidden;
-    text-align: center;
-  }
-  .farewell-hero-bg {
-    position: absolute; inset: 0;
-    background: radial-gradient(ellipse 60% 80% at 80% 50%, var(--gold-light), transparent 70%);
-    pointer-events: none;
-  }
-  .farewell-hero-inner {
-    max-width: 600px;
-    margin: 0 auto;
-    position: relative;
-    z-index: 1;
-  }
-  .farewell-hero .section-desc {
-    max-width: 520px;
-    margin: 0 auto;
-  }
-
-  /* ── Page body wrapper ── */
-  .farewell-body {
-    max-width: 1100px;
-    margin: 0 auto;
-    padding: 2.5rem 2rem 5rem;
-  }
-
   /* ── Auth gate ── */
   #auth-gate {
     max-width: 440px;
@@ -194,7 +161,7 @@
   .fw-submit-btn {
     width: 100%;
     background: var(--accent);
-    color: #fff;
+    color: var(--on-accent, #fff);
     border: none;
     border-radius: 8px;
     padding: .75rem;
@@ -239,156 +206,86 @@
   }
   #already-submitted p { color: var(--text2); font-size: .88rem; }
 
-  /* ── Wall section header ── */
-  .wall-header {
-    text-align: center;
-    margin: 3rem 0 1.5rem;
-  }
-  .wall-header h2 {
-    font-family: 'Cormorant Garamond', serif;
-    font-size: 1.8rem;
-    font-weight: 700;
-    color: var(--text);
-    margin-bottom: .3rem;
-  }
-  .wall-header p { color: var(--text3); font-size: .88rem; }
-
-  /* ── Messages grid ── */
-  .messages-grid {
-    display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
-    gap: 1.2rem;
-  }
-
-  /* msg-card keeps vivid gradient backgrounds — that's intentional */
-  .msg-card {
-    border-radius: var(--radius);
-    padding: 1.5rem;
-    color: #fff;
-    position: relative;
-    overflow: hidden;
-    min-height: 200px;
-    display: flex;
-    flex-direction: column;
-    justify-content: space-between;
-    box-shadow: var(--shadow-lg);
-    animation: fadeUp .45s ease both;
-  }
-  .msg-card::before {
-    content: '"';
-    position: absolute;
-    top: -10px; left: 16px;
-    font-size: 7rem;
-    opacity: .08;
-    font-family: 'Cormorant Garamond', Georgia, serif;
-    line-height: 1;
-    pointer-events: none;
-  }
-  .msg-card .msg-text {
-    font-size: .9rem;
-    line-height: 1.75;
-    flex: 1;
-    margin-bottom: 1.2rem;
-    word-break: break-word;
-  }
-  .msg-card .msg-footer {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 8px;
-    flex-wrap: wrap;
-  }
-  .msg-card .msg-author {
-    font-size: .8rem;
-    font-weight: 600;
-    opacity: .9;
-    font-family: 'DM Sans', sans-serif;
-  }
-  .msg-card .msg-roll {
-    font-size: .7rem;
-    opacity: .65;
-    background: rgba(255,255,255,.15);
-    border-radius: 999px;
-    padding: 2px 10px;
-    font-family: 'DM Mono', monospace;
-  }
-
-  /* card gradient themes */
-  .card-midnight { background: linear-gradient(135deg,#1a1a6e 0%,#4f46e5 100%); }
-  .card-sunset   { background: linear-gradient(135deg,#f97316 0%,#ec4899 100%); }
-  .card-forest   { background: linear-gradient(135deg,#065f46 0%,#34d399 100%); }
-  .card-ocean    { background: linear-gradient(135deg,#0c4a6e 0%,#38bdf8 100%); }
-  .card-sakura   { background: linear-gradient(135deg,#be185d 0%,#fda4af 100%); }
-  .card-gold     { background: linear-gradient(135deg,#78350f 0%,#fbbf24 100%); }
-  .card-default  { background: linear-gradient(135deg,#374151 0%,#6b7280 100%); }
-
-  /* skeleton / empty states */
-  .loading-wall {
-    grid-column: 1 / -1;
-    text-align: center;
-    color: var(--text3);
-    padding: 3rem;
-    font-size: .9rem;
-    font-style: italic;
-    font-family: 'Cormorant Garamond', serif;
-  }
-  .empty-wall {
-    grid-column: 1 / -1;
-    text-align: center;
-    color: var(--text3);
-    padding: 3rem;
-  }
-  .empty-wall .empty-icon { font-size: 3rem; margin-bottom: 1rem; }
-
-  @keyframes fadeUp {
-    from { opacity: 0; transform: translateY(14px); }
-    to   { opacity: 1; transform: translateY(0); }
-  }
-
-  @media (max-width: 600px) {
-    .farewell-body { padding: 1.5rem 1.25rem 4rem; }
-    .messages-grid { grid-template-columns: 1fr; }
-  }
+  
+  .fw-hero{max-width:1100px;margin:0 auto;padding:4rem 1.25rem 2rem}
+  .fw-hero h1{font-size:clamp(2.8rem,11vw,6.5rem);line-height:.98;font-weight:400;font-style:italic;max-width:11ch;color:var(--text)}
+  .fw-hero p{max-width:46ch;margin:1.25rem 0;color:var(--text2);line-height:1.7}
+  .fw-actions{display:flex;flex-wrap:wrap;gap:.75rem}
+  .fw-btn{min-height:48px;padding:0 1.4rem;border-radius:99px;border:1px solid var(--accent);background:transparent;color:var(--text);font:600 .95rem 'Space Grotesk',sans-serif;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;text-decoration:none}
+  .fw-btn.solid{background:var(--accent);color:var(--on-accent,#fff)}
+  .farewell-body{max-width:1100px;margin:0 auto;padding:1rem 1.25rem 5rem}
+  .wall-header{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:1rem;margin:1rem 0 1.5rem;border-top:1px solid var(--border);padding-top:2rem}
+  .wall-header h2{font-size:1.8rem}
+  .wall-header p{color:var(--text2)}
+  #fw-search{width:min(100%,280px);min-height:44px;padding:0 1rem;border-radius:99px;border:1px solid var(--border);background:var(--surface);color:var(--text);font-size:16px}
+  .messages-grid{columns:3 280px;column-gap:1.25rem;margin-bottom:3rem}
+  .msg-card{--seal:var(--accent);break-inside:avoid;width:100%;margin:0 0 1.25rem;display:block;text-align:left;cursor:pointer;position:relative;padding:1.75rem 1.4rem 1.25rem;background:var(--surface);color:var(--text);border:1px solid var(--border);border-top:5px solid var(--seal);border-radius:4px 4px 18px 18px;box-shadow:var(--shadow);font:inherit;transition:transform .2s}
+  .msg-card:hover{transform:translateY(-4px) rotate(-.4deg)}
+  .msg-text{display:-webkit-box;-webkit-line-clamp:7;-webkit-box-orient:vertical;overflow:hidden;font:400 1.08rem/1.65 'Fraunces',serif;white-space:pre-line;overflow-wrap:anywhere}
+  .msg-footer{display:flex;align-items:center;gap:.75rem;margin-top:1.25rem}
+  .seal{flex:none;width:42px;height:42px;border-radius:50%;display:grid;place-items:center;background:var(--seal);color:#fff;font:700 1.1rem 'Fraunces',serif;box-shadow:inset 0 0 0 4px rgba(255,255,255,.22)}
+  .msg-author{font-weight:600}
+  .msg-roll{display:block;font-size:.75rem;color:var(--text2)}
+  .card-midnight{--seal:#4f46e5}.card-sunset{--seal:#d9487a}.card-forest{--seal:#0f7a5c}.card-ocean{--seal:#0b6fa4}.card-sakura{--seal:#be185d}.card-gold{--seal:#9a6410}
+  #letter{width:min(620px,calc(100vw - 24px));max-height:85dvh;margin:auto;padding:2rem 1.5rem;background:var(--bg);color:var(--text);border:1px solid var(--border);border-top:8px solid var(--accent);border-radius:6px 6px 24px 24px}
+  #letter[open]{animation:unfold .35s ease-out}
+  #letter::backdrop{background:rgba(0,0,0,.7);backdrop-filter:blur(4px)}
+  #letter .msg-text{display:block;font-size:1.2rem}
+  #letter .fw-actions{margin-top:1.75rem}
+  .loading-wall,.empty-wall{column-span:all;text-align:center;padding:3rem 1rem;color:var(--text2)}
+  @keyframes unfold{from{opacity:0;transform:perspective(900px) rotateX(-25deg)}}
+  @media (max-width:600px){.fw-hero{padding-top:2.5rem}.fw-actions .fw-btn{flex:1 1 100%}#auth-gate,#submit-section{padding:1.5rem 1.1rem}#fw-search{width:100%}}
+  @media (prefers-reduced-motion:reduce){.msg-card,#letter[open]{transition:none;animation:none}}
 </style>
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,wght@0,400;0,700;0,900;1,700&family=Space+Grotesk:wght@400;500;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet"/>
 <link rel="stylesheet" href="home-theme.css"/>
+<script src="themes.js"></script>
+<link href="https://fonts.googleapis.com/css2?family=Caveat&family=Cormorant+Garamond&family=Courier+Prime&family=Dancing+Script&family=Fraunces&family=Great+Vibes&family=Indie+Flower&family=Shadows+Into+Light&display=swap" rel="stylesheet">
+<style>
+.farewell-body{max-width:1100px!important}#submit-section{max-width:none!important}
+.st-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:1.5rem;align-items:start;text-align:left}
+.st-view{position:sticky;top:80px;text-align:center}#st-cv{width:100%;max-height:72vh;object-fit:contain;aspect-ratio:3/4;height:auto;border-radius:6px;box-shadow:0 20px 50px #0007;cursor:grab}
+@media(max-width:800px){.st-grid{grid-template-columns:minmax(0,1fr)}.st-view{position:static}}
+.st-grid details{border:1px solid var(--border);border-radius:10px;padding:.6rem .8rem;margin-bottom:.6rem}.st-grid summary{cursor:pointer;min-height:32px;font-weight:600}
+#st-controls label,.st-grid details label{display:flex;justify-content:space-between;align-items:center;gap:1rem;margin:.6rem 0}
+#st-controls select,#st-controls input[type=text]{font-size:16px;background:var(--bg);color:var(--text);border:1px solid var(--border);border-radius:6px;padding:.4rem;max-width:60%}
+.st-chip{min-height:40px;margin:0 .3rem .3rem 0;padding:0 .8rem;border-radius:99px;border:1px solid var(--border);background:transparent;color:var(--text);cursor:pointer}
+#st-pad{width:100%;max-width:400px;height:auto;border:1px dashed var(--border);border-radius:8px;background:#f6f0e2;touch-action:none;display:block}
+</style>
 </head>
 <body>
 <div class="page">
 
-  <!-- Hero -->
-  <div class="farewell-hero">
-    <div class="farewell-hero-bg"></div>
-    <div class="farewell-hero-inner reveal">
-      <div class="section-label">// Time Capsule</div>
-      <h1 class="section-title">Farewell Messages 💌</h1>
-      <p class="section-desc">
-        Leave a message for Section E — your thoughts, memories, wishes, and words
-        that will stay here forever. Sign in with your Google account to add yours.
-      </p>
-    </div>
-  </div>
+  <header class="fw-hero">
+    <h1>The Section E Time Capsule</h1>
+    <p>Write to who you'll be. Make it beautiful, seal it, and come back in five years.</p>
+    <div class="fw-actions"><a class="fw-btn solid" href="#write">Make your letter</a></div>
+  </header>
 
   <div class="farewell-body">
 
+    <div id="write"></div>
     <!-- Auth gate -->
     <div id="auth-gate">
       <div class="lock-icon">🔐</div>
-      <h3>Sign in to leave your message</h3>
-      <p>Use the Google account you use at St. Xavier's.<br>One message per student — it's saved forever.</p>
+      <h3>Sign in to start your capsule</h3>
+      <p>Use the Google account you use at St. Xavier's.<br>One message per student — it's kept in the capsule.</p>
       <div id="g-signin-btn"></div>
     </div>
 
     <!-- Already submitted -->
     <div id="already-submitted">
-      <h3>✅ Your message is in the capsule!</h3>
-      <p>You've already left your farewell. It's saved here forever with Section E. 💙</p>
+      <div style="font-size:4rem">✉️</div><h3>Your capsule is sealed</h3>
+      <p>Come back on <strong id="open-date">this day, five years after sealing</strong>. Then you decide: keep it to yourself, or show the class.</p>
     </div>
 
     <!-- Submit form -->
     <div id="submit-section">
       <div id="user-pill-wrap"></div>
-      <h3>✍️ Your Farewell Message</h3>
+      <h3>✍️ Your letter to the future</h3>
+      <div class="st-grid"><div class="st-view"><canvas id="st-cv" width="1080" height="1440" aria-label="Preview of your letter. Drag stickers, photo and seal."></canvas>
+      <button type="button" class="st-chip" id="st-save">⬇ Download keepsake</button><p><small>Drag stickers, photo and seal to move them.</small></p></div><div>
+      <p>Start with a mood</p><div id="st-presets"></div>
 
       <div class="fw-field">
         <label>Your Name (as you want it shown)</label>
@@ -406,7 +303,11 @@
         <div class="char-count"><span id="char-left">500</span> characters remaining</div>
       </div>
 
-      <span class="theme-label">Card Theme</span>
+      <div id="st-controls"></div>
+      <details><summary>Stickers and tape</summary><div id="st-stickers"></div><label>Selected size<input type="range" id="st-s" min="40" max="220"></label><label>Selected tilt<input type="range" id="st-r" min="-180" max="180"></label><button type="button" class="st-chip" id="st-del">Remove selected</button></details>
+      <details><summary>Your photo and signature</summary><input type="file" id="st-photo" accept="image/*" aria-label="Add a photo"><p>Sign here</p><canvas id="st-pad" width="400" height="140"></canvas><button type="button" class="st-chip" id="st-clear">Clear signature</button></details>
+      <p><small>Your design, photo and signature stay on this device. Download the keepsake to keep them.</small></p>
+      <span class="theme-label">Envelope colour</span>
       <div class="theme-grid" id="theme-grid">
         <div class="theme-opt selected" data-theme="midnight">
           <div class="th-preview th-midnight"></div>Midnight
@@ -429,22 +330,13 @@
       </div>
 
       <button class="fw-submit-btn" id="submit-btn" onclick="submitFarewell()">
-        💌 Save to Time Capsule
+        💌 Seal my capsule
       </button>
       <div id="form-status"></div>
+      </div></div>
     </div>
 
-    <!-- Messages wall -->
-    <div class="wall-header reveal">
-      <h2>📬 Messages from Section E</h2>
-      <p>Every farewell, every wish — saved here forever.</p>
-    </div>
-
-    <div class="messages-grid reveal reveal-delay-1" id="messages-grid">
-      <div class="loading-wall">Loading messages from the capsule…</div>
-    </div>
-
-  </div><!-- /.farewell-body -->
+    </div><!-- /.farewell-body -->
 </div><!-- /.page -->
 
 <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js"></script>
@@ -478,7 +370,6 @@ window.onload = function () {
 
   // If this browser already submitted, show the banner immediately
   // (we don't know the email yet, so we check after sign-in too)
-  loadMessages();
   setupThemePicker();
   setupCharCount();
 };
@@ -513,6 +404,7 @@ function showSubmitForm(user) {
 }
 
 function showAlreadySubmitted() {
+  const od = localStorage.getItem('ec_capsule_open'); if (od) document.getElementById('open-date').textContent = od;
   document.getElementById('auth-gate').style.display        = 'none';
   document.getElementById('submit-section').style.display   = 'none';
   document.getElementById('already-submitted').style.display = 'block';
@@ -552,14 +444,16 @@ async function submitFarewell() {
     if (data.success) {
       // Mark in localStorage so we never show the form again on this device
       localStorage.setItem('ec_farewell_' + currentUser.email, '1');
-      setStatus('✅ Your message is saved in the capsule forever! 💙', true);
+      setStatus('✅ Sealed. See you in five years 💙', true);
       btn.textContent = '✅ Saved!';
-      setTimeout(() => { showAlreadySubmitted(); loadMessages(); }, 1800);
+      const d = new Date(); d.setFullYear(d.getFullYear() + 5);
+      localStorage.setItem('ec_capsule_open', d.toLocaleDateString('en-GB',{day:'numeric',month:'long',year:'numeric'}));
+      setTimeout(showAlreadySubmitted, 1800);
     } else {
       // Server said no — most likely duplicate submission
       setStatus(data.error || 'Something went wrong. Try again.', false);
       btn.disabled    = false;
-      btn.textContent = '💌 Save to Time Capsule';
+      btn.textContent = '💌 Seal my capsule';
       // If server says already submitted, reflect that locally too
       if (data.error && data.error.toLowerCase().includes('already')) {
         localStorage.setItem('ec_farewell_' + currentUser.email, '1');
@@ -569,7 +463,7 @@ async function submitFarewell() {
   } catch(e) {
     setStatus('Network error — check your connection and try again.', false);
     btn.disabled    = false;
-    btn.textContent = '💌 Save to Time Capsule';
+    btn.textContent = '💌 Seal my capsule';
   }
 }
 
@@ -577,39 +471,6 @@ function setStatus(msg, ok) {
   const el = document.getElementById('form-status');
   el.textContent = msg;
   el.className   = ok === true ? 'status-ok' : ok === false ? 'status-err' : '';
-}
-
-// ── Load messages ───────────────────────────────────────────
-async function loadMessages() {
-  const grid = document.getElementById('messages-grid');
-  try {
-    const res  = await fetch(SCRIPT_URL + '?action=getFarewells');
-    const data = await res.json();
-
-    if (!data.messages || data.messages.length === 0) {
-      grid.innerHTML = `<div class="empty-wall">
-        <div class="empty-icon">💌</div>
-        <p>No messages yet — be the first to leave yours!</p>
-      </div>`;
-      return;
-    }
-
-    // Shuffle on every load so no one's always first
-    const shuffled = [...data.messages].sort(() => Math.random() - 0.5);
-
-    grid.innerHTML = shuffled.map((m, i) => `
-      <div class="msg-card card-${m.theme || 'default'}" style="animation-delay:${i * 0.05}s">
-        <p class="msg-text">${escHtml(m.message)}</p>
-        <div class="msg-footer">
-          <span class="msg-author">— ${escHtml(m.name)}</span>
-          ${m.rollNo ? `<span class="msg-roll">#${escHtml(m.rollNo)}</span>` : ''}
-        </div>
-      </div>`
-    ).join('');
-
-  } catch(e) {
-    grid.innerHTML = `<div class="loading-wall">Could not load messages — please refresh.</div>`;
-  }
 }
 
 // ── Theme picker ────────────────────────────────────────────
@@ -645,5 +506,6 @@ function escHtml(str) {
     .replace(/>/g,'&gt;').replace(/"/g,'&quot;');
 }
 </script>
+<script src="studio.js"></script>
 </body>
 </html>

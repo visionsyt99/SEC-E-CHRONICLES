@@ -992,6 +992,15 @@ html.light .toast-notice{
   .members-grid{grid-template-columns:repeat(2,1fr);gap:.7rem}
 }
   </style>
+<style>
+.mc-info{position:relative}
+.mc-info .fav{position:absolute;right:4px;bottom:4px;width:40px;height:40px;border:0;background:none;color:var(--text3);font-size:1.2rem;cursor:pointer}
+.mc-info .fav[aria-pressed=true],#favOnly[aria-pressed=true]{color:#ff6b8a}
+#spot{display:flex;gap:.75rem;overflow-x:auto;margin-bottom:1.25rem}
+#spot button{flex:none;text-align:left;padding:.7rem 1rem;border-radius:12px;border:1px solid var(--border);background:var(--surface);color:var(--text);cursor:pointer}
+#spot small{display:block;color:var(--text3)}
+</style>
+<script src="themes.js"></script>
 </head>
 <body>
 <div class="page">
@@ -1022,6 +1031,8 @@ html.light .toast-notice{
           </div>
         </div>
         <div class="toolbar-right">
+          <select class="sort-select" id="monthSelect" aria-label="Birthday month"><option value="">All birthdays</option></select>
+          <button class="filter-pill" id="favOnly" aria-pressed="false">♡ Favourites</button>
           <div class="member-count-badge" id="countLabel">56 students</div>
         </div>
       </div>
@@ -1033,6 +1044,7 @@ html.light .toast-notice{
         <button class="filter-pill" data-filter="mgmt">⚡ Management</button>
         <button class="filter-pill" data-filter="members">✦ Members</button>
       </div>
+      <div id="spot"></div>
       <div class="members-grid reveal reveal-delay-1" id="membersGrid"></div>
     </div>
   </section>
@@ -1079,6 +1091,13 @@ function toTitle(str){
 function getInitials(name){
   return name.split(' ').slice(0,2).map(w=>w[0]).join('');
 }
+let favOnly = false, favs = [];
+try{ favs = JSON.parse(localStorage.getItem('ec_favs')) || []; }catch(e){}
+function toggleFav(roll){
+  favs = favs.includes(roll) ? favs.filter(r => r !== roll) : [...favs, roll];
+  try{ localStorage.setItem('ec_favs', JSON.stringify(favs)); }catch(e){}
+  renderGrid();
+}
 let _activeFilter = 'all';
 let _activeSort = 'roll-asc';
 let _lastFilteredList = [];
@@ -1101,6 +1120,10 @@ function renderGrid(){
   if(searchVal){
     list = list.filter(s => s.name.toLowerCase().includes(searchVal) || String(s.roll).includes(searchVal));
   }
+  const month = +document.getElementById('monthSelect').value;
+  if(month) list = list.filter(s => STUDENT_PROFILES[s.roll]?.dob?.bsMonth === month);
+  if(favOnly) list = list.filter(s => favs.includes(s.roll));
+
   // 3. Sort
   list = list.slice().sort((a, b) => {
     if(_activeSort === 'roll-desc') return b.roll - a.roll;
@@ -1160,6 +1183,7 @@ function renderGrid(){
         ${quote?`<div class="mc-quote-overlay"><div class="mc-quote-text">${quote.length>80?quote.substring(0,80)+'…':quote}</div></div>`:''}
       </div>
       <div class="mc-info">
+        <button class="fav" aria-label="Favourite ${title}" aria-pressed="${favs.includes(s.roll)}" onclick="event.stopPropagation();toggleFav(${s.roll})">♥</button>
         <div class="mc-roll">#${s.roll}</div>
         <div class="mc-name">${title}</div>
         <div class="mc-meta">${tag}</div>
@@ -1379,6 +1403,25 @@ window.addEventListener('ec-data-updated', e => {
   _memberPhotos = (e.detail.data || {}).memberPhotos || {};
   renderGrid();
 });
+</script>
+<script src="nepali-date.js"></script>
+<script>
+(function(){
+  const sel = document.getElementById('monthSelect');
+  NepaliDate.BS_MONTHS_EN.forEach((n,i)=>sel.add(new Option(n,i+1)));
+  sel.onchange = renderGrid;
+  const f = document.getElementById('favOnly');
+  f.onclick = () => { favOnly = !favOnly; f.setAttribute('aria-pressed',favOnly); renderGrid(); };
+  const t = NepaliDate.todayBS(), now = new Date().setHours(0,0,0,0);
+  const next = STUDENTS.map(s => {
+    const d = STUDENT_PROFILES[s.roll]?.dob;
+    if(!d?.bsDay) return null;
+    let when = NepaliDate.bsToAd(t.y, d.bsMonth, d.bsDay);
+    if(when < now) when = NepaliDate.bsToAd(t.y+1, d.bsMonth, d.bsDay);
+    return {s, d, days: Math.round((when-now)/864e5)};
+  }).filter(Boolean).sort((a,b)=>a.days-b.days).slice(0,3);
+  document.getElementById('spot').innerHTML = next.map(x=>`<button onclick="openModal(${x.s.roll})"><small>🎂 ${x.days ? 'in '+x.days+(x.days>1?' days':' day') : 'Today'}</small>${toTitle(x.s.name)} · ${x.d.monthName} ${x.d.bsDay}</button>`).join('');
+})();
 </script>
 </body>
 </html>

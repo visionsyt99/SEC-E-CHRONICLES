@@ -1,0 +1,24 @@
+html,body{overflow-x:clip!important;overflow-y:visible}
+.jr{height:560svh;background:#080706}
+.jr-view{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden;background:#080706}
+.jr-world{position:absolute;left:50%;top:50%;width:0;height:0;transform-style:preserve-3d}
+.jr .pl3,.jr-world>.dl{position:absolute;left:0;top:0;margin:0;transform-origin:0 0;width:100vw;height:100svh}
+.jr-a{background:radial-gradient(ellipse at 50% 50%,#2a211b,#171310 35%,#080706 75%)}
+.jr-b{background:radial-gradient(ellipse 30% 30% at var(--zc) 47%,rgba(214,166,107,.34),transparent),linear-gradient(#080706,#1d1713 45%,#171310 75%,#080706)}
+.jr-b figure{position:absolute;margin:0;padding:14px;background:#0d0a08;border:1px solid #6b533b;box-shadow:0 30px 60px #000c}
+.jr-b img{display:block;width:100%;height:auto}
+.jr-c{background:radial-gradient(ellipse at 50% 45%,#6a4a34,#291a14 40%,#171310 80%);display:flex;align-items:center;justify-content:center;text-align:center}
+.jr-c p{font:600 clamp(1.6rem,4.2vw,3.6rem)/1.25 'Space Grotesk',sans-serif;color:#f0e9dc;text-transform:uppercase;margin:0 1rem 1.5rem}
+.jr-c a{display:inline-flex;align-items:center;min-height:44px;padding:0 1.5rem;border:1px solid #d6a66b;border-radius:99px;color:#f0e9dc;text-decoration:none}
+.jr-f{background:radial-gradient(ellipse at center,#3a2d24,#171310 30%,#080706 70%);opacity:0}
+.jr-txt{position:absolute;left:1rem;right:1rem;bottom:5svh;text-align:center;color:#f0e9dc;opacity:0;pointer-events:none;text-shadow:0 2px 12px #000}
+.jr-txt h2{margin:0 0 .5rem;font:600 clamp(1.3rem,3vw,2.4rem)/1.2 'Fraunces',serif;color:#f0e9dc}
+.jr-txt p{margin:0;font-size:.85rem;letter-spacing:.12em;text-transform:uppercase;color:#d6a66b;line-height:1.8}
+.jr-world,.jr .pl3{will-change:transform}
+.jr.flat{height:auto}.flat .jr-view{position:static;height:auto;overflow:visible}
+.flat .jr-world,.flat .jr-world *{transform:none!important}.flat .jr-world{position:static;width:auto;height:auto}
+.flat .jr-a,.flat .jr-f,.flat .jr-c{display:none!important}
+.flat .jr-world>.dl,.flat .jr-b{position:relative!important;width:auto!important}
+.flat .jr-b{height:auto!important;padding:2rem 1rem}.flat figure{position:static!important;width:auto!important}
+.flat .jr-txt{position:static;opacity:1;padding:1rem}
+body.in-story aside[role=status]{display:none!important}
