@@ -341,6 +341,15 @@ canvas[id*="bg"] {
 }
 .stat-label{color:var(--text-mute);font-size:.9rem;letter-spacing:.1em;text-transform:uppercase;margin-top:.6rem}
 
+/* Stat cards on phones: three across without cutting the labels */
+@media(max-width:600px){
+  .stats-band{padding:3rem .75rem}
+  .stats-grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:.5rem}
+  .stat{padding:1.5rem .25rem;border-radius:18px}
+  .stat-num{font-size:2.6rem}
+  .stat-label{font-size:.68rem;letter-spacing:.04em;line-height:1.5}
+}
+
 /* Story */
 .story{display:grid;grid-template-columns:1fr 1.2fr;gap:3rem;align-items:center}
 .story-visual{
@@ -663,7 +672,7 @@ footer p{color:var(--text-faint);font-size:.85rem}
 <section class="section" id="story">
   <div class="container">
     <div class="story">
-      <div class="story-visual reveal" data-parallax="0.05">
+      <div class="story-visual reveal">
         <div class="ring"></div>
         <div class="glyph">E</div>
       </div>
