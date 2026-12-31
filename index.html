@@ -1065,8 +1065,8 @@ document.getElementById('hbOverlay').addEventListener('click',e=>{if(e.target===
   tick();
 })();
 </script>
-<script src="wallplate.js"></script>
-<script src="daylight.js"></script>
-<script src="journey.js"></script>
+<script>window.E_PHONE=matchMedia('(max-width:768px)').matches;
+if(!E_PHONE)document.write('<script src="wallplate.js"><\/script><script src="daylight.js"><\/script><script src="journey.js"><\/script>')</script>
+<script src="phone.js"></script>
 </body>
 </html>

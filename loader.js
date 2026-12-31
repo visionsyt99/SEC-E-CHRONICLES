@@ -9,7 +9,7 @@ pl.innerHTML=`<div class="pl-a"><h2 class="pl-t" aria-label="The E Chronicles">$
 document.body.appendChild(pl);document.documentElement.style.overflow='hidden';
 const wait=ms=>new Promise(r=>setTimeout(r,ms));
 const loaded=new Promise(r=>addEventListener('load',r,{once:true}));
-const photo=new Promise(r=>{const m=new Image();m.onload=m.onerror=r;m.src='assets/class-wall.jpg'});
+const photo=new Promise(r=>{const m=new Image();m.onload=m.onerror=r;m.src=matchMedia('(max-width:768px)').matches?'assets/journey-poster.jpg':'assets/class-wall.jpg'});
 const full=!seen&&!still;
 if(full){
  const s=pl.querySelector('.pl-s'),n=pl.querySelector('.pl-n'),text="Section E, St. Xavier's College",g='ABCDEFGHJKLMNPRSTUVXYZ';
